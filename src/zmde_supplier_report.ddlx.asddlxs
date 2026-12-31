@@ -1,0 +1,121 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName:       'Supplier',
+  typeNamePlural: 'Suppliers',
+  title:          { type: #STANDARD, value: 'SupplierName' },
+  description:    { type: #STANDARD, value: 'Supplier' }
+}
+@UI.presentationVariant: [{ sortOrder: [{ by: 'Supplier', direction: #ASC }] }]
+annotate entity ZC_SUPPLIER_REPORT with
+{
+  @UI.facet: [
+    { id: 'General', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'General', label: 'General Data',  position: 10 },
+    { id: 'Address', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Address', label: 'Address',       position: 20 },
+    { id: 'Contact', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Contact', label: 'Contact & Tax', position: 30 },
+    { id: 'Status',  purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Status',  label: 'Status',        position: 40 }
+  ]
+
+  /* ---------------- General ---------------- */
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem:       [{ position: 10, label: 'Supplier', importance: #HIGH }]
+  @UI.fieldGroup:     [{ qualifier: 'General', position: 10, label: 'Supplier' }]
+  Supplier;
+
+  @UI.lineItem:       [{ position: 20, label: 'Supplier Name', importance: #HIGH }]
+  @UI.fieldGroup:     [{ qualifier: 'General', position: 20, label: 'Supplier Name' }]
+  SupplierName;
+
+  @UI.fieldGroup:     [{ qualifier: 'General', position: 30, label: 'Full Name' }]
+  SupplierFullName;
+
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem:       [{ position: 30, label: 'Account Group', importance: #MEDIUM }]
+  @UI.fieldGroup:     [{ qualifier: 'General', position: 40, label: 'Account Group' }]
+  SupplierAccountGroup;
+
+  @UI.hidden: true
+  AccountGroupName;
+
+  /* ---------------- Address ---------------- */
+  @UI.fieldGroup:     [{ qualifier: 'Address', position: 10, label: 'House No' }]
+  HouseNumber;
+
+  @UI.lineItem:       [{ position: 40, label: 'Street', importance: #LOW }]
+  @UI.fieldGroup:     [{ qualifier: 'Address', position: 20, label: 'Street' }]
+  StreetName;
+
+  @UI.fieldGroup:     [{ qualifier: 'Address', position: 30, label: 'Street 2' }]
+  StreetPrefixName1;
+
+  @UI.fieldGroup:     [{ qualifier: 'Address', position: 40, label: 'Street 3' }]
+  StreetPrefixName2;
+
+  @UI.fieldGroup:     [{ qualifier: 'Address', position: 50, label: 'District' }]
+  DistrictName;
+
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem:       [{ position: 50, label: 'City', importance: #HIGH }]
+  @UI.fieldGroup:     [{ qualifier: 'Address', position: 60, label: 'City' }]
+  CityName;
+
+  @UI.lineItem:       [{ position: 60, label: 'PIN Code', importance: #MEDIUM }]
+  @UI.fieldGroup:     [{ qualifier: 'Address', position: 70, label: 'PIN Code' }]
+  PostalCode;
+
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem:       [{ position: 70, label: 'State', importance: #HIGH }]
+  @UI.fieldGroup:     [{ qualifier: 'Address', position: 80, label: 'State' }]
+  Region;
+
+  @UI.hidden: true
+  RegionName;
+
+  @UI.selectionField: [{ position: 50 }]
+  @UI.lineItem:       [{ position: 80, label: 'Country', importance: #MEDIUM }]
+  @UI.fieldGroup:     [{ qualifier: 'Address', position: 90, label: 'Country' }]
+  Country;
+
+  @UI.hidden: true
+  CountryName;
+
+  /* ---------------- Contact & Tax ---------------- */
+  @UI.lineItem:       [{ position: 90, label: 'E-mail', importance: #MEDIUM }]
+  @UI.fieldGroup:     [{ qualifier: 'Contact', position: 10, label: 'E-mail' }]
+  EmailAddress;
+
+  @UI.lineItem:       [{ position: 100, label: 'Mobile', importance: #MEDIUM }]
+  @UI.fieldGroup:     [{ qualifier: 'Contact', position: 20, label: 'Mobile' }]
+  MobileNumber;
+
+  @UI.fieldGroup:     [{ qualifier: 'Contact', position: 30, label: 'Telephone' }]
+  PhoneNumber;
+
+  @UI.selectionField: [{ position: 60 }]
+  @UI.lineItem:       [{ position: 110, label: 'GSTIN', importance: #HIGH }]
+  @UI.fieldGroup:     [{ qualifier: 'Contact', position: 40, label: 'GSTIN' }]
+  GSTIN;
+
+  @UI.lineItem:       [{ position: 120, label: 'PAN', importance: #MEDIUM }]
+  @UI.fieldGroup:     [{ qualifier: 'Contact', position: 50, label: 'PAN' }]
+  PAN;
+
+  /* ---------------- Status ---------------- */
+  @UI.lineItem:       [{ position: 130, label: 'Posting Blocked', importance: #LOW }]
+  @UI.fieldGroup:     [{ qualifier: 'Status', position: 10, label: 'Posting Blocked' }]
+  PostingIsBlocked;
+
+  @UI.lineItem:       [{ position: 140, label: 'Purchasing Blocked', importance: #LOW }]
+  @UI.fieldGroup:     [{ qualifier: 'Status', position: 20, label: 'Purchasing Blocked' }]
+  PurchasingIsBlocked;
+
+  @UI.fieldGroup:     [{ qualifier: 'Status', position: 30, label: 'Marked for Deletion' }]
+  DeletionIndicator;
+
+  @UI.fieldGroup:     [{ qualifier: 'Status', position: 40, label: 'Created By' }]
+  CreatedByUser;
+
+  @UI.selectionField: [{ position: 70 }]
+  @UI.lineItem:       [{ position: 150, label: 'Created On', importance: #LOW }]
+  @UI.fieldGroup:     [{ qualifier: 'Status', position: 50, label: 'Created On' }]
+  CreationDate;
+}

@@ -1,0 +1,10 @@
+@EndUserText.label: 'Product Report Service'
+define service ZSD_PROD_REP {
+  expose ZI_ProductReport          as ProductReport;
+  expose ZI_ProductSalesReport     as ProductSalesData;
+  expose ZI_ProductTaxReport       as ProductTaxData;
+  expose ZI_ProductPlantReport     as ProductPlantData;
+  expose ZI_ProductValuationReport as ProductValuationData;
+  expose ZI_ProductStockReport     as ProductStockData;
+  expose ZI_ProductUoMReport       as ProductUnitOfMeasure;
+}

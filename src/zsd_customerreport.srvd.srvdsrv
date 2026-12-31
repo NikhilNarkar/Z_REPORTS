@@ -1,0 +1,4 @@
+@EndUserText.label: 'Customer Report Service'
+define service ZSD_CUSTOMERREPORT {
+  expose ZC_CustomerReport as Customer;
+}

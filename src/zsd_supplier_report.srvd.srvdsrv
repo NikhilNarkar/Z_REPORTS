@@ -1,0 +1,10 @@
+@EndUserText.label: 'Service definition for Supplier Report'
+define service ZSD_SUPPLIER_REPORT {
+  expose ZC_SupplierReport;
+  expose ZI_SupplierReportBank    as SupplierBank;
+  expose ZI_SupplierReportCompany as SupplierCompany;
+  expose ZI_SupplierReportWhTax   as SupplierWithholdingTax;
+  expose ZI_SupplierReportPurOrg  as SupplierPurchasingOrg;
+  expose ZI_SupplierReportIdent   as SupplierIdentification;
+  expose ZI_SupplierReportTaxNum  as SupplierTaxNumber;
+}
